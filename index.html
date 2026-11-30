@@ -1514,15 +1514,60 @@ function isOtherPort(portName, provName) {
         }
       }
 
+      const selectedYear = state.year; // Si en tu código se llama state.anio, cambiá .year por .anio
+      const isAllYears = !selectedYear || selectedYear === 'ALL' || selectedYear === 'Todos';
+
       yearsList.forEach((yr, idx) => {
         const ds = chartSeasonality.data.datasets[idx];
+
+        // Guardamos el estilo original la primera vez
+        if (!ds._base) {
+          ds._base = {
+            color: ds.borderColor,
+            width: ds.borderWidth,
+            radius: ds.pointRadius
+          };
+        }
+
         ds.data = Array.from(seasonByYear[yr]);
         ds.fill = isArea ? 'origin' : false;
+
+        const isSelected = String(yr) === String(selectedYear);
+
+        if (isAllYears) {
+          ds.borderColor = ds._base.color;
+          ds.pointBorderColor = ds._base.color;
+          ds.backgroundColor = createVerticalGradient(seasonCtx, ds._base.color, 0.16, 0.0);
+          ds.borderWidth = ds._base.width;
+          ds.pointRadius = ds._base.radius;
+          ds.pointHoverRadius = 5.5;
+          ds.order = 2;
+        } else if (isSelected) {
+          ds.borderColor = ds._base.color;
+          ds.pointBorderColor = ds._base.color;
+          ds.backgroundColor = createVerticalGradient(seasonCtx, ds._base.color, 0.25, 0.0);
+          ds.borderWidth = 4;
+          ds.pointRadius = 5;
+          ds.pointHoverRadius = 7;
+          ds.order = 0; // Queda por encima de las líneas grises
+        } else {
+          ds.borderColor = 'rgba(148, 163, 184, 0.28)';
+          ds.pointBorderColor = 'rgba(148, 163, 184, 0.28)';
+          ds.backgroundColor = createVerticalGradient(seasonCtx, '#94a3b8', 0.04, 0.0);
+          ds.borderWidth = 1.4;
+          ds.pointRadius = 0;
+          ds.pointHoverRadius = 0;
+          ds.order = 3;
+        }
       });
+
       // Dataset 5: Promedio 22-26 (oculto en modo área apilada para no distorsionar la escala)
       const avgDs = chartSeasonality.data.datasets[5];
       avgDs.data = avgSeason;
       avgDs.hidden = isArea;
+      avgDs.borderColor = isAllYears ? '#0f172a' : 'rgba(15, 23, 42, 0.35)';
+      avgDs.order = 1;
+
       chartSeasonality.options.scales.y.stacked = isArea;
       chartSeasonality.update('none');
 
