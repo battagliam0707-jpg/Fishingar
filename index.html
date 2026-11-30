@@ -1517,8 +1517,13 @@ function isOtherPort(portName, provName) {
       const selectedYear = state.year; // Si en tu código se llama state.anio, cambiá .year por .anio
       const isAllYears = !selectedYear || selectedYear === 'ALL' || selectedYear === 'Todos';
 
+      const yearSelectEl = document.querySelector('select'); // Primer selector superior ("AÑO")
+      const selectedYear = yearSelectEl ? yearSelectEl.value : 'Todos';
+      const isAllYears = !selectedYear || selectedYear === 'Todos' || selectedYear === 'ALL';
+
       yearsList.forEach((yr, idx) => {
         const ds = chartSeasonality.data.datasets[idx];
+        if (!ds) return;
 
         // Guardamos el estilo original la primera vez
         if (!ds._base) {
@@ -1537,7 +1542,6 @@ function isOtherPort(portName, provName) {
         if (isAllYears) {
           ds.borderColor = ds._base.color;
           ds.pointBorderColor = ds._base.color;
-          ds.backgroundColor = createVerticalGradient(seasonCtx, ds._base.color, 0.16, 0.0);
           ds.borderWidth = ds._base.width;
           ds.pointRadius = ds._base.radius;
           ds.pointHoverRadius = 5.5;
@@ -1545,7 +1549,6 @@ function isOtherPort(portName, provName) {
         } else if (isSelected) {
           ds.borderColor = ds._base.color;
           ds.pointBorderColor = ds._base.color;
-          ds.backgroundColor = createVerticalGradient(seasonCtx, ds._base.color, 0.25, 0.0);
           ds.borderWidth = 4;
           ds.pointRadius = 5;
           ds.pointHoverRadius = 7;
@@ -1553,7 +1556,6 @@ function isOtherPort(portName, provName) {
         } else {
           ds.borderColor = 'rgba(148, 163, 184, 0.28)';
           ds.pointBorderColor = 'rgba(148, 163, 184, 0.28)';
-          ds.backgroundColor = createVerticalGradient(seasonCtx, '#94a3b8', 0.04, 0.0);
           ds.borderWidth = 1.4;
           ds.pointRadius = 0;
           ds.pointHoverRadius = 0;
