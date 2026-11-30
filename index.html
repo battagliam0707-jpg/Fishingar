@@ -1514,9 +1514,6 @@ function isOtherPort(portName, provName) {
         }
       }
 
-      const selectedYear = state.year; // Si en tu código se llama state.anio, cambiá .year por .anio
-      const isAllYears = !selectedYear || selectedYear === 'ALL' || selectedYear === 'Todos';
-
       const yearSelectEl = document.querySelector('select'); // Primer selector superior ("AÑO")
       const selectedYear = yearSelectEl ? yearSelectEl.value : 'Todos';
       const isAllYears = !selectedYear || selectedYear === 'Todos' || selectedYear === 'ALL';
